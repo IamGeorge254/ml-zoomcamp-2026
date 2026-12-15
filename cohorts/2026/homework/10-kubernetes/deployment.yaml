@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: subscription
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: subscription
+
+  template:
+    metadata:
+      labels:
+        app: subscription
+
+    spec:
+      containers:
+        - name: subscription
+          image: zoomcamp-model:2026-hw10
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 9696
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 9696
+            initialDelaySeconds: 5
+            periodSeconds: 10
